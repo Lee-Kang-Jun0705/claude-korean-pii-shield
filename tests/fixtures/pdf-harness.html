@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- PDF 묶음 시험 쪽: base·pdf 묶음의 _files.js 목록대로 script 를 불러온다. file:// 로 연다. -->
+<meta charset="utf-8">
+<title>pdf harness</title>
+<script src="../../web/js/base/_files.js"></script>
+<script src="../../web/js/pdf/_files.js"></script>
+<script>
+  const jsDir = '../../web/js/';
+  window.ready = globalThis.PG_FILES.reduce((p, f) => p.then(() => new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = jsDir + f; s.onload = ok; s.onerror = () => no(new Error('불러오기 실패: ' + f));
+    document.head.appendChild(s);
+  })), Promise.resolve());
+  const b64 = (u8) => { let s = ''; u8.forEach((v) => { s += String.fromCharCode(v); }); return btoa(s); };
+  const unb64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+  // 긴 글 내보내기: 90줄(줄바꿈 포함)을 PDF 로
+  window.runExport = async () => {
+    await window.ready;
+    const segs = Array.from({ length: 90 }, (_, i) => ({ id: 'S' + i, text: (i + 1) + '번째 줄 홍길동 긴 문장입니다. '.repeat(6), where: '' }));
+    return b64((await PG.formats.save({ format: 'txt', segments: segs }, [], 'pdf')).bytes);
+  };
+  // 시험 한 건: 열고 → 전화·이름 글자를 가려서 저장 → 결과를 다시 연다
+  window.runCase = async (name, data, words) => {
+    await window.ready;
+    const doc = await PG.formats.open(name, unb64(data));
+    const changed = [];
+    doc.segments.forEach((s) => {
+      const edits = [];
+      words.forEach(([w, action, tag]) => { const i = s.text.indexOf(w); if (i >= 0) edits.push({ start: i, end: i + w.length, text: tag, action }); });
+      if (!edits.length) return;
+      let t = s.text;
+      edits.slice().reverse().forEach((e) => { t = t.slice(0, e.start) + e.text + t.slice(e.end); });
+      changed.push({ segId: s.id, text: t, edits });
+    });
+    const out = await PG.formats.save(doc, changed, 'same');
+    const again = await PG.formats.open('out.pdf', out.bytes);
+    const txt = await PG.formats.save(doc, [], 'pdf');
+    return { texts: doc.segments.map((s) => s.where + ' ' + s.text), warnings: doc.warnings, changed: changed.length,
+      out: b64(out.bytes), outWarnings: out.warnings, againSegments: again.segments.length, exported: b64(txt.bytes) };
+  };
+</script>

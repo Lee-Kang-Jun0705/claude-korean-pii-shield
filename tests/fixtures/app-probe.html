@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>가림막 환경 시험</title></head>
+<body>
+<h1>가림막 환경 시험</h1>
+<input type="file" id="f" multiple>
+<button id="dl">내려받기 시험</button>
+<pre id="caps"></pre><pre id="file"></pre><pre id="dlr"></pre>
+<script>
+(async function () {
+  var caps = { href: location.protocol, secure: window.isSecureContext, subtle: !!(window.crypto && crypto.subtle), ua: navigator.userAgent };
+  try { new DecompressionStream('deflate-raw'); caps.inflateRaw = true; } catch (e) { caps.inflateRaw = String(e); }
+  try { new CompressionStream('deflate-raw'); caps.deflateRaw = true; } catch (e) { caps.deflateRaw = String(e); }
+  try { caps.blobStream = typeof new Blob(['a']).stream === 'function'; } catch (e) { caps.blobStream = String(e); }
+  try { new TextDecoder('euc-kr'); caps.euckr = true; } catch (e) { caps.euckr = String(e); }
+  try {
+    var c = document.createElement('canvas'); c.width = 20; c.height = 20; c.getContext('2d').fillRect(0, 0, 9, 9);
+    caps.jpeg = c.toDataURL('image/jpeg', 0.8).slice(0, 15);
+  } catch (e) { caps.jpeg = String(e); }
+  try {
+    if (caps.subtle) {
+      var key = await crypto.subtle.importKey('raw', new TextEncoder().encode('pw'), 'PBKDF2', false, ['deriveKey']);
+      await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: new Uint8Array(16), iterations: 1000, hash: 'SHA-256' }, key, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+      caps.pbkdf2 = true;
+    }
+  } catch (e) { caps.pbkdf2 = String(e); }
+  try { localStorage.setItem('pgprobe', '1'); caps.localStorage = localStorage.getItem('pgprobe') === '1'; } catch (e) { caps.localStorage = String(e); }
+  document.getElementById('caps').textContent = JSON.stringify(caps);
+  document.getElementById('f').addEventListener('change', async function (ev) {
+    var out = [];
+    for (var i = 0; i < ev.target.files.length; i++) { var f = ev.target.files[i]; out.push(f.name + ':' + (await f.arrayBuffer()).byteLength); }
+    document.getElementById('file').textContent = out.join(',');
+  });
+  document.getElementById('dl').addEventListener('click', function () {
+    var url = URL.createObjectURL(new Blob(['가림막 내려받기 시험'], { type: 'text/plain;charset=utf-8' }));
+    var a = document.createElement('a'); a.href = url; a.download = '가림막-내려받기-시험.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    document.getElementById('dlr').textContent = 'clicked';
+  });
+})();
+</script>
+</body></html>

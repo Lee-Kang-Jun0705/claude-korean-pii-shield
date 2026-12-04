@@ -1,0 +1,462 @@
+{
+ "core-corpus-1.txt": {
+  "expect": [
+   {
+    "id": "L2",
+    "kind": "name",
+    "text": "박지훈"
+   },
+   {
+    "id": "L2",
+    "kind": "email",
+    "text": "jh.park@example.co.kr"
+   },
+   {
+    "id": "L3",
+    "kind": "name",
+    "text": "이서연"
+   },
+   {
+    "id": "L3",
+    "kind": "name",
+    "text": "최민준"
+   },
+   {
+    "id": "L3",
+    "kind": "name",
+    "text": "정하늘"
+   },
+   {
+    "id": "L4",
+    "kind": "name",
+    "text": "이서연"
+   },
+   {
+    "id": "L4",
+    "kind": "phone",
+    "text": "010-2345-6789"
+   },
+   {
+    "id": "L5",
+    "kind": "name",
+    "text": "최민준"
+   },
+   {
+    "id": "L5",
+    "kind": "rrn",
+    "text": "850505-1234568"
+   },
+   {
+    "id": "L7",
+    "kind": "account",
+    "text": "123456-78-901234"
+   },
+   {
+    "id": "L8",
+    "kind": "card",
+    "text": "4242-4242-4242-4242"
+   },
+   {
+    "id": "L11",
+    "kind": "address",
+    "text": "서울특별시 강남구 테헤란로 152"
+   },
+   {
+    "id": "L12",
+    "kind": "password",
+    "text": "abc12345!"
+   },
+   {
+    "id": "L13",
+    "kind": "birth",
+    "text": "1990년 3월 15일"
+   },
+   {
+    "id": "L15",
+    "kind": "passport",
+    "text": "M12345678"
+   },
+   {
+    "id": "L16",
+    "kind": "name",
+    "text": "한수진"
+   },
+   {
+    "id": "L17",
+    "kind": "sensitive",
+    "text": "당뇨"
+   },
+   {
+    "id": "L18",
+    "kind": "etc",
+    "text": "A-10234"
+   },
+   {
+    "id": "L18",
+    "kind": "etc",
+    "text": "12가 3456"
+   }
+  ],
+  "clean": [
+   "L1",
+   "L6",
+   "L9",
+   "L10",
+   "L14",
+   "L19"
+  ]
+ },
+ "core-corpus-2.txt": {
+  "expect": [
+   {
+    "id": "L1",
+    "kind": "name",
+    "text": "윤재호"
+   },
+   {
+    "id": "L1",
+    "kind": "phone",
+    "text": "+82 10-9876-5432"
+   },
+   {
+    "id": "L2",
+    "kind": "name",
+    "text": "오세훈"
+   },
+   {
+    "id": "L3",
+    "kind": "email",
+    "text": "hong_gd99@sample.com"
+   },
+   {
+    "id": "L4",
+    "kind": "address",
+    "text": "부산광역시 해운대구 해운대로 264"
+   },
+   {
+    "id": "L6",
+    "kind": "phone",
+    "text": "02-555-1234"
+   },
+   {
+    "id": "L6",
+    "kind": "phone",
+    "text": "031-123-4567"
+   },
+   {
+    "id": "L7",
+    "kind": "driver",
+    "text": "11-22-123456-78"
+   },
+   {
+    "id": "L8",
+    "kind": "name",
+    "text": "김과장"
+   },
+   {
+    "id": "L11",
+    "kind": "name",
+    "text": "장민아"
+   },
+   {
+    "id": "L12",
+    "kind": "name",
+    "text": "장민아"
+   }
+  ],
+  "clean": [
+   "L5",
+   "L9",
+   "L10"
+  ]
+ },
+ "core-corpus-3.csv": {
+  "expect": [
+   {
+    "id": "r1c0",
+    "kind": "name",
+    "text": "김하은"
+   },
+   {
+    "id": "r1c1",
+    "kind": "phone",
+    "text": "010-1111-2222"
+   },
+   {
+    "id": "r1c2",
+    "kind": "email",
+    "text": "haeun.kim@example.com"
+   },
+   {
+    "id": "r1c3",
+    "kind": "address",
+    "text": "서울특별시 마포구 월드컵로 10"
+   },
+   {
+    "id": "r1c4",
+    "kind": "birth",
+    "text": "1995-07-21"
+   },
+   {
+    "id": "r1c5",
+    "kind": "rrn",
+    "text": "9507212345678"
+   },
+   {
+    "id": "r2c0",
+    "kind": "name",
+    "text": "이도윤"
+   },
+   {
+    "id": "r2c1",
+    "kind": "phone",
+    "text": "01033334444"
+   },
+   {
+    "id": "r2c2",
+    "kind": "email",
+    "text": "doyun@example.org"
+   },
+   {
+    "id": "r2c3",
+    "kind": "address",
+    "text": "경기도 성남시 분당구 판교로 235"
+   },
+   {
+    "id": "r2c4",
+    "kind": "birth",
+    "text": "1988.02.03"
+   },
+   {
+    "id": "r2c5",
+    "kind": "rrn",
+    "text": "8802031234567"
+   },
+   {
+    "id": "r3c0",
+    "kind": "name",
+    "text": "박서준"
+   },
+   {
+    "id": "r3c1",
+    "kind": "phone",
+    "text": "1044445555"
+   },
+   {
+    "id": "r3c2",
+    "kind": "email",
+    "text": "seojun@example.net"
+   },
+   {
+    "id": "r3c3",
+    "kind": "address",
+    "text": "인천광역시 연수구 센트럴로 123"
+   },
+   {
+    "id": "r3c4",
+    "kind": "birth",
+    "text": "1992-11-30"
+   },
+   {
+    "id": "r3c5",
+    "kind": "rrn",
+    "text": "9211301234567"
+   },
+   {
+    "id": "r4c0",
+    "kind": "name",
+    "text": "최유진"
+   },
+   {
+    "id": "r4c1",
+    "kind": "phone",
+    "text": "010-5555-6666"
+   },
+   {
+    "id": "r4c3",
+    "kind": "address",
+    "text": "대전광역시 서구 둔산로 100"
+   },
+   {
+    "id": "r4c4",
+    "kind": "birth",
+    "text": "2000-01-01"
+   },
+   {
+    "id": "r4c5",
+    "kind": "rrn",
+    "text": "0001013234567"
+   },
+   {
+    "id": "r4c6",
+    "kind": "sensitive",
+    "text": "당뇨"
+   }
+  ],
+  "clean": [
+   "r1c6",
+   "r2c6",
+   "r3c6"
+  ]
+ },
+ "core-corpus-4.txt": {
+  "expect": [],
+  "clean": [
+   "L1",
+   "L2",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L7",
+   "L8"
+  ]
+ },
+ "core-corpus-5.txt": {
+  "expect": [
+   {
+    "id": "L1",
+    "kind": "rrn",
+    "text": "850505 - 1234568"
+   },
+   {
+    "id": "L1",
+    "kind": "frn",
+    "text": "900101-5234567"
+   },
+   {
+    "id": "L2",
+    "kind": "phone",
+    "text": "010 1234 5678"
+   },
+   {
+    "id": "L2",
+    "kind": "phone",
+    "text": "010.8765.4321"
+   },
+   {
+    "id": "L2",
+    "kind": "phone",
+    "text": "02)555-1234"
+   },
+   {
+    "id": "L3",
+    "kind": "email",
+    "text": "Hong.Gildong+test@Example.CO.KR"
+   },
+   {
+    "id": "L4",
+    "kind": "name",
+    "text": "박진우"
+   },
+   {
+    "id": "L4",
+    "kind": "name",
+    "text": "남궁민수"
+   },
+   {
+    "id": "L4",
+    "kind": "name",
+    "text": "황보라"
+   },
+   {
+    "id": "L5",
+    "kind": "name",
+    "text": "민수"
+   },
+   {
+    "id": "L6",
+    "kind": "address",
+    "text": "서울시 종로구 세종대로 175"
+   },
+   {
+    "id": "L6",
+    "kind": "address",
+    "text": "경기 성남시 분당구 판교로 235"
+   },
+   {
+    "id": "L7",
+    "kind": "address",
+    "text": "서울특별시 강남구 역삼동 123-45"
+   },
+   {
+    "id": "L8",
+    "kind": "account",
+    "text": "302-1234-5678-91"
+   },
+   {
+    "id": "L8",
+    "kind": "account",
+    "text": "110-123-456789"
+   },
+   {
+    "id": "L9",
+    "kind": "card",
+    "text": "4242 4242 4242 4242"
+   },
+   {
+    "id": "L9",
+    "kind": "card",
+    "text": "4242424242424242"
+   },
+   {
+    "id": "L10",
+    "kind": "birth",
+    "text": "1990.03.15"
+   },
+   {
+    "id": "L10",
+    "kind": "birth",
+    "text": "3월 15일"
+   },
+   {
+    "id": "L11",
+    "kind": "password",
+    "text": "Secret#9"
+   },
+   {
+    "id": "L11",
+    "kind": "password",
+    "text": "1234"
+   },
+   {
+    "id": "L12",
+    "kind": "sensitive",
+    "text": "정신과"
+   },
+   {
+    "id": "L12",
+    "kind": "sensitive",
+    "text": "민주노총"
+   },
+   {
+    "id": "L13",
+    "kind": "name",
+    "text": "Hong Gildong"
+   },
+   {
+    "id": "L14",
+    "kind": "etc",
+    "text": "20231234"
+   },
+   {
+    "id": "L14",
+    "kind": "etc",
+    "text": "E-5521"
+   },
+   {
+    "id": "L15",
+    "kind": "name",
+    "text": "예준"
+   },
+   {
+    "id": "L12",
+    "kind": "sensitive",
+    "text": "조합원"
+   }
+  ],
+  "clean": [
+   "L16"
+  ]
+ }
+}
