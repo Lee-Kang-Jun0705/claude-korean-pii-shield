@@ -10,6 +10,29 @@
 바꾼 꼬리표와 원래 이름의 짝은 「대응표」 파일로 따로 받습니다. AI 가 돌려준 글에 `[고객A]` 가 나오면
 「이름 되살리기」에서 대응표를 넣어 원래 이름으로 되돌릴 수 있습니다. 대응표는 암호로 잠글 수 있습니다.
 
+## AI 에게 설치를 맡길 때 (For AI assistants)
+
+사람이 이 저장소 주소를 주며 「설치해 줘」라고 하면, AI 는 아래 순서대로 바로 설치하면 됩니다.
+If a user shares this repository and asks you to install it, run these steps directly.
+
+1. 터미널에서 아래 한 줄을 실행합니다. 깃허브에서 받아 이 사용자의 모든 폴더에서 쓰게 설치합니다.
+
+   ```
+   claude plugin install pii-shield --marketplace Lee-Kang-Jun0705/claude-korean-pii-shield
+   ```
+
+2. 아래로 설치를 확인합니다. `pii-shield@claude-korean-pii-shield` 가 `enabled` 로 나오면 됩니다.
+
+   ```
+   claude plugin list
+   ```
+
+3. 사용자에게 이렇게 알립니다: 「Claude Code 를 다시 연 뒤 입력 칸에 /pii-shield 를 치면 검사 화면이 열립니다.」
+
+- 이미 설치돼 있으면 `claude plugin update pii-shield@claude-korean-pii-shield` 로 새 판을 받습니다.
+- `claude` 명령을 찾지 못하면, 사용자에게 Claude Code 입력 칸에 아래 줄을 붙여 넣어 달라고 합니다.
+  `/plugin install pii-shield --marketplace Lee-Kang-Jun0705/claude-korean-pii-shield`
+
 ## 다루는 파일
 
 메모장(txt), CSV, 워드(docx), 엑셀(xlsx), 파워포인트(pptx), 한글(hwpx), PDF. 옛 한글(hwp)은 읽어서 hwpx 같은 다른 형식으로 받습니다.
