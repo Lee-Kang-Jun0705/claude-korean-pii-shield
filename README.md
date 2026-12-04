@@ -43,7 +43,7 @@ claude plugin install pii-shield --marketplace Lee-Kang-Jun0705/claude-korean-pi
 
 ## 사용설명서
 
-처음 쓰는 분은 **[사용설명서 PDF](docs/%EC%82%AC%EC%9A%A9%EC%84%A4%EB%AA%85%EC%84%9C.pdf)** (12쪽)를 보세요.
+처음 쓰는 분은 **[사용설명서 PDF](docs/%EC%82%AC%EC%9A%A9%EC%84%A4%EB%AA%85%EC%84%9C.pdf)** (5쪽)를 보세요.
 화면을 찍어 누를 곳에 빨간 네모와 번호를 붙여 두었습니다.
 같은 설명서가 검사 화면 위쪽 「사용설명서」 탭에도 들어 있습니다. 화면을 아래로 내리면서 따라 하면 되고,
 그 탭의 「사용설명서 PDF 받기」 단추로 PDF 를 따로 받을 수 있습니다.
