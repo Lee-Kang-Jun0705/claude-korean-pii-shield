@@ -19,12 +19,11 @@
     show: function () {
       const view = document.getElementById('view');
       const st = PG.app.state;
-      const name = PG.app.tab === 'restore' ? 'restore' : st.step;
+      const name = PG.app.tab === 'check' ? st.step : PG.app.tab;
       view.textContent = '';
       if (st.busy) view.appendChild(PG.ui.h('p', { class: 'busy', text: st.busy }));
       else PG.views[name](view, st);
-      document.getElementById('tab-check').classList.toggle('on', PG.app.tab === 'check');
-      document.getElementById('tab-restore').classList.toggle('on', PG.app.tab === 'restore');
+      ['check', 'restore', 'guide'].forEach((t) => document.getElementById('tab-' + t).classList.toggle('on', PG.app.tab === t));
       window.scrollTo(0, 0);
     },
 

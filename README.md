@@ -41,8 +41,10 @@ claude plugin install pii-shield --marketplace Lee-Kang-Jun0705/claude-korean-pi
 
 ## 사용설명서
 
-처음 쓰는 분은 **[사용설명서 PDF](docs/%EC%82%AC%EC%9A%A9%EC%84%A4%EB%AA%85%EC%84%9C.pdf)** (25쪽)를 보세요.
+처음 쓰는 분은 **[사용설명서 PDF](docs/%EC%82%AC%EC%9A%A9%EC%84%A4%EB%AA%85%EC%84%9C.pdf)** (26쪽)를 보세요.
 화면을 한 장씩 찍어 누를 곳에 빨간 네모를 쳐 두었습니다.
+같은 설명서가 검사 화면 위쪽 「사용설명서」 탭에도 들어 있습니다. 화면을 아래로 내리면서 따라 하면 되고,
+그 탭의 「사용설명서 PDF 받기」 단추로 PDF 를 따로 받을 수 있습니다.
 따라 해 볼 연습 문서: [고객상담기록지.docx](docs/%EA%B3%A0%EA%B0%9D%EC%83%81%EB%8B%B4%EA%B8%B0%EB%A1%9D%EC%A7%80.docx) (이름과 번호는 모두 지어낸 것입니다)
 
 ## 쓰는 법
@@ -52,6 +54,7 @@ claude plugin install pii-shield --marketplace Lee-Kang-Jun0705/claude-korean-pi
 2. 파일을 끌어다 놓고, 「AI 에 넣습니다」처럼 쓸 곳을 하나 고릅니다.
 3. 찾은 결과를 보고 「이대로 가린 문서 만들기」를 누른 뒤, 가린 문서와 처리 기록, 대응표를 받습니다.
 4. 지킴이를 잠시 끄려면 `/pii-shield 끄기`, 다시 켜려면 `/pii-shield 켜기`.
+5. 막히면 검사 화면 위쪽의 「사용설명서」 탭을 누릅니다.
 
 ## 알아 둘 점
 
@@ -63,5 +66,6 @@ claude plugin install pii-shield --marketplace Lee-Kang-Jun0705/claude-korean-pi
 
 ```
 node --test tests/*.test.mjs
-node tests/app-browser.mjs   # playwright 가 필요합니다
+node tests/app-browser.mjs     # playwright 가 필요합니다
+node tests/guide-browser.mjs   # 사용설명서 탭과 PDF 받기
 ```

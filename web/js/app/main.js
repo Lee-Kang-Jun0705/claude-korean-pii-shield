@@ -9,8 +9,7 @@
   }
 
   PG.app.start = function () {
-    document.getElementById('tab-check').addEventListener('click', () => PG.app.setTab('check'));
-    document.getElementById('tab-restore').addEventListener('click', () => PG.app.setTab('restore'));
+    ['check', 'restore', 'guide'].forEach((t) => document.getElementById('tab-' + t).addEventListener('click', () => PG.app.setTab(t)));
     // 창에 파일을 놓았을 때 브라우저가 그 파일을 열어 화면이 바뀌는 것을 막는다.
     window.addEventListener('dragover', (e) => e.preventDefault());
     window.addEventListener('drop', onDrop);
