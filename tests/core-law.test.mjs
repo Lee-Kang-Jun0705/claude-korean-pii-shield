@@ -19,9 +19,9 @@ test('카드·계좌·비밀번호는 조문이 없고 이유에 법이 아니�
   }
 })
 
-test('빨강은 주민·외국인·여권·면허·카드·계좌·비밀번호·민감정보, 나머지는 노랑이다', () => {
+test('빨강은 주민·외국인·다른 나라 신분 번호·여권·면허·카드·계좌·비밀번호·민감정보, 나머지는 노랑이다', () => {
   const red = Object.keys(K).filter((k) => K[k].level === 'red').sort()
-  assert.deepEqual(red, ['account', 'card', 'driver', 'frn', 'passport', 'password', 'rrn', 'sensitive'])
+  assert.deepEqual(red, ['account', 'card', 'cnid', 'driver', 'frn', 'mynumber', 'passport', 'password', 'rrn', 'sensitive', 'ssn'])
   const yellow = Object.keys(K).filter((k) => K[k].level === 'yellow').sort()
   assert.deepEqual(yellow, ['address', 'birth', 'custom', 'email', 'etc', 'name', 'phone'])
 })

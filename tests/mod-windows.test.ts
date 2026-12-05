@@ -18,6 +18,7 @@ test('윈도우: PowerShell 로 대응표를 열지 못하고, 결과에 번호�
 
 test('윈도우의 cmux 밖이면 rundll32 로 기본 브라우저를 연다', async ($, on) => {
   mock.env(on, {})
+  mock.store(on)
   const ran = fakeCmux(on)
   on('session.info', () => ({ value: { platform: 'windows' } as never }))
   expect((await $.command.run(RUN)).text).toMatch(/열었습니다/)

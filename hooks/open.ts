@@ -2,6 +2,7 @@
 import type { EngineInterface } from 'claude-code'
 
 import { openInCmux } from './cmux'
+import { getRegion } from './region'
 
 // 검사 화면 파일의 경로 (윈도우면 역빗금으로 잇는다)
 export function pagePath(root: string): string {
@@ -26,7 +27,8 @@ export function osCommand(platform: string | undefined, path: string): string[] 
 export async function openScreen($: EngineInterface, byPerson: boolean): Promise<boolean> {
   const path = pagePath($.plugin.root)
   try {
-    if (await openInCmux($, fileUrl(path), byPerson)) return true
+    // 주소 끝의 #region= 으로 고른 나라를 화면에 넘긴다(기본 브라우저로 여는 길은 파일 경로라 넘기지 못한다)
+    if (await openInCmux($, `${fileUrl(path)}#region=${await getRegion($)}`, byPerson)) return true
     if (!byPerson) return false
     const { platform } = await $.session.info()
     return (await $.process.run(osCommand(platform, path), { timeoutMs: 15000 })).exitCode === 0

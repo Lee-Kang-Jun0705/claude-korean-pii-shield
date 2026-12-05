@@ -3,10 +3,11 @@ import type { Register } from 'claude-code'
 
 import { isGuardOn, registerGuard } from './guard'
 import { openScreen, pagePath } from './open'
+import { getRegion, regionCommand, regionName } from './region'
 
 const PANE = 'pii-shield'
 const TITLE = '개인정보 가림막'
-const ABOUT = `${TITLE}: 파일 검사 화면 열기. 뒤에 끄기·켜기를 붙이면 지킴이를 멈추거나 다시 켠다`
+const ABOUT = `${TITLE}: 파일 검사 화면 열기. 끄기·켜기를 붙이면 지킴이를 멈추거나 켜고, 나라 일본처럼 붙이면 따를 나라의 법을 바꾼다`
 
 export const register: Register = on => {
   registerGuard(on)
@@ -20,6 +21,8 @@ export const register: Register = on => {
 
   on('command.run', { command: PANE }, async ($, e) => {
     const arg = e.args.trim()
+    const said = await regionCommand($, arg)
+    if (said) return { text: `${TITLE}: ${said}` }
     if (arg === '끄기' || arg === 'off' || arg === '켜기' || arg === 'on') {
       const isOff = arg === '끄기' || arg === 'off'
       await $.store.set('guard', isOff ? 'off' : 'on')
@@ -32,12 +35,14 @@ export const register: Register = on => {
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const { Box, Text, Button } = $.ui.resolve(e)
     const guard = (await isGuardOn($)) ? '켜짐' : '꺼짐 (/pii-shield 켜기)'
+    const region = regionName(await getRegion($))
     return (
       <Box flexDirection="column">
         <Text>파일 속 개인정보를 지움, 바꿈, 그대로로 나눠 가린 사본을 만듭니다.</Text>
         <Text dimColor>검사는 이 컴퓨터의 브라우저 안에서만 하고 AI 로 보내지 않습니다.</Text>
         <Button key="open" label="검사 화면 열기" onPress={() => openScreen($, true)} />
         <Text dimColor>지킴이 {guard}: 대응표는 AI 가 열지 못하고, 주민등록번호와 카드번호는 AI 로 넘어가지 않습니다.</Text>
+        <Text dimColor>따를 나라: {region} (바꾸려면 /pii-shield 나라 일본)</Text>
       </Box>
     )
   })

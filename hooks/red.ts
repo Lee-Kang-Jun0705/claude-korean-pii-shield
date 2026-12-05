@@ -1,4 +1,6 @@
-// 위험한 번호 찾기: 주민등록번호·외국인등록번호·카드번호. 지킴이가 사람이 친 글과 도구 결과에서 쓴다.
+// 위험한 번호 찾기: 주민등록번호·외국인등록번호·카드번호와 고른 나라의 신분 번호. 지킴이가 사람이 친 글과 도구 결과에서 쓴다.
+import { findIntl, type Region } from './red-intl'
+
 export type Hit = { start: number; end: number; label: string }
 
 const RRN = /(^|[^0-9])(\d{6})([- ]?)([1-8]\d{6})(?![0-9])/g
@@ -6,8 +8,7 @@ const CARD = /(^|[^0-9])(\d{4})([- ])(\d{4})\3(\d{4})\3(\d{4})(?![0-9])/g
 const WEIGHTS = [2, 3, 4, 5, 6, 7, 8, 9, 2, 3, 4, 5]
 
 function isDate(six: string): boolean {
-  const month = Number(six.slice(2, 4))
-  const day = Number(six.slice(4, 6))
+  const month = Number(six.slice(2, 4)), day = Number(six.slice(4, 6))
   return month >= 1 && month <= 12 && day >= 1 && day <= 31
 }
 
@@ -30,7 +31,7 @@ function isLuhn(d: string): boolean {
 }
 
 // strict 면 끝자리 검사까지 맞는 번호만 잡는다(도구 결과용). 아니면 붙임표·빈칸으로 나눠 적은 번호도 잡는다(사람이 친 글용).
-export function findRed(text: string, strict: boolean): Hit[] {
+export function findRed(text: string, strict: boolean, region: Region = 'kr'): Hit[] {
   const hits: Hit[] = []
   for (const m of text.matchAll(RRN)) {
     const [all, lead = '', six = '', gap = '', seven = ''] = m
@@ -44,5 +45,6 @@ export function findRed(text: string, strict: boolean): Hit[] {
     const at = m.index ?? 0
     if (isLuhn(a + b + c + d)) hits.push({ start: at + lead.length, end: at + all.length, label: '카드번호' })
   }
-  return hits.sort((a, b) => a.start - b.start)
+  hits.push(...findIntl(text, strict, region))
+  return hits.sort((a, b) => a.start - b.start || b.end - a.end)
 }

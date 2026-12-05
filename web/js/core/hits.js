@@ -8,6 +8,7 @@
   C.hitsOf = function (seg, ctx) {
     const t = seg.text, out = [];
     C.rules.forEach((r) => {
+      if (r.only && r.only.indexOf(C.region) < 0) return;
       for (const m of t.matchAll(r.re)) {
         let s = m.index, e = s + m[0].length;
         const x = r.test ? r.test(m, U.ctxAt(seg, s, e)) : { sure: true };

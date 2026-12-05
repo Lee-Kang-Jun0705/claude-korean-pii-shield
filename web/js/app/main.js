@@ -15,6 +15,7 @@
     window.addEventListener('drop', onDrop);
     const failed = PG.loadFailed || [];
     if (failed.length) PG.app.state.errors = ['일부 기능을 불러오지 못했습니다: ' + failed.join(', ')];
+    PG.app.initRegion();
     PG.app.show();
   };
 }

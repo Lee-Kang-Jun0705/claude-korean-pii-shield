@@ -2,7 +2,7 @@
 'use strict';
 {
   const PG = globalThis.PG, C = PG.core, U = C.u;
-  const ORDER = ['password', 'rrn', 'frn', 'card', 'driver', 'passport', 'email', 'phone', 'address', 'account', 'birth', 'name', 'etc',
+  const ORDER = ['password', 'rrn', 'frn', 'cnid', 'ssn', 'card', 'driver', 'mynumber', 'passport', 'email', 'phone', 'address', 'account', 'birth', 'name', 'etc',
     'sensitive', 'custom'];
   const overlap = (a, b) => a.start < b.end && b.start < a.end;
 

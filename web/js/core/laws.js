@@ -1,16 +1,21 @@
-// 찾는 종류별 한글 이름·분류·근거 조문·이유 표. 조문 이름은 이 파일에만 있으니 법제처 원문과 대조해 여기서만 고친다.
+// 찾는 종류별 한글 이름·분류·근거 조문·이유 표(한국 기준)와 나라 바꾸기. 다른 나라는 law-us·eu·jp·cn.js 가 바뀌는 칸만 덮어쓴다.
+// 조문 이름은 이 파일들에만 있으니 법 원문과 대조해 여기서만 고친다.
 'use strict';
 {
   const PG = globalThis.PG;
-  PG.core = PG.core || {};
+  const C = (PG.core = PG.core || {});
   const A = '개인정보 보호법 제24조', S = '개인정보 보호법 제23조', P = '개인정보 보호법 제2조 제1호';
-  const SAFE = '법 조문이 아니라 안전을 위한 기준입니다. ';
+  const SAFE = (C.SAFE = '법 조문이 아니라 안전을 위한 기준입니다. ');
   const ID = '고유식별정보라서 법에서 정한 경우가 아니면 다룰 수 없습니다. 지워야 합니다.';
   const WHO = '이것만으로도 특정한 사람을 알아볼 수 있는 개인정보입니다. ';
+  C.FOREIGN = SAFE + '다른 나라에서 매긴 신분 번호라 이것만으로 사람을 알아볼 수 있어 지웁니다.';
   // 종류: [한글 이름, 꼬리표에 쓰는 짧은 이름, 분류, 근거 조문, 이유]
   const T = {
     rrn: ['주민등록번호', '주민번호', 'red', A + '의2', '주민등록번호는 법에서 정한 경우가 아니면 처리할 수 없습니다. 지워야 합니다.'],
     frn: ['외국인등록번호', '외국인번호', 'red', A, '외국인등록번호는 ' + ID],
+    ssn: ['미국 사회보장번호', '사회보장번호', 'red', '', C.FOREIGN],
+    mynumber: ['일본 개인번호', '마이넘버', 'red', '', C.FOREIGN],
+    cnid: ['중국 신분증번호', '중국신분증', 'red', '', C.FOREIGN],
     passport: ['여권번호', '여권', 'red', A, '여권번호는 ' + ID],
     driver: ['운전면허번호', '면허', 'red', A, '운전면허번호는 ' + ID],
     card: ['카드번호', '카드', 'red', '', SAFE + '카드번호가 새면 바로 돈 피해로 이어질 수 있어 지웁니다.'],
@@ -25,8 +30,12 @@
     etc: ['식별번호', '기타', 'yellow', P, '사번·학번·차량번호는 다른 정보와 합치면 사람을 알아볼 수 있습니다. 확인이 필요합니다.'],
     custom: ['직접 더한 낱말', '낱말', 'yellow', '', '직접 더한 낱말이라 가립니다.'],
   };
-  PG.core.kinds = {};
-  Object.keys(T).forEach((k) => {
-    PG.core.kinds[k] = { label: T[k][0], short: T[k][1], level: T[k][2], law: T[k][3], why: T[k][4] };
-  });
+  const base = (C.baseKinds = {});
+  Object.keys(T).forEach((k) => { base[k] = { label: T[k][0], short: T[k][1], level: T[k][2], law: T[k][3], why: T[k][4] }; });
+
+  // 나라: { name, law, note }. 나라 표: 종류 → [분류, 근거 조문, 이유?] (이유를 빼면 한국 표의 이유를 쓴다)
+  C.regions = { kr: { name: '한국', law: '개인정보 보호법', note: '주민등록번호·외국인등록번호·여권·운전면허 번호(고유식별정보)와 민감정보를 지웁니다.' } };
+  C.lawTables = { kr: {} };
+  C.same = (kinds, row) => { const o = {}; kinds.forEach((k) => { o[k] = row; }); return o; };
+  C.PI_KINDS = ['name', 'phone', 'email', 'address', 'birth', 'etc'];
 }

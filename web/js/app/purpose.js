@@ -20,6 +20,7 @@
       await loadTable(st, pwInput ? pwInput.value : '');
     } catch (e) { msg.textContent = PG.app.say(e); return; }
     st.purpose = id;
+    st.region = PG.core.region;
     await PG.app.busy('개인정보를 찾고 있습니다…', async function () { PG.app.scan(); });
     PG.app.go('review');
   }
@@ -30,6 +31,7 @@
     const msg = h('p', { class: 'errors' });
     view.appendChild(h('h2', { text: '2. 이 문서를 어디에 쓰나요?' }));
     view.appendChild(h('p', { class: 'sub', text: st.items.map((it) => it.name).join(', ') }));
+    view.appendChild(PG.app.regionBox());
     if (st.errors.length) view.appendChild(h('ul', { class: 'errors' }, st.errors.map((t) => h('li', { text: t }))));
     if (st.tableFile) view.appendChild(h('p', { class: 'note', text: '넣어 주신 대응표(' + st.tableFile.name + ')의 꼬리표를 이어 씁니다.' }));
     if (pw) view.appendChild(pw);

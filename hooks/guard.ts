@@ -3,6 +3,7 @@ import type { EngineInterface, On } from 'claude-code'
 
 import { kinds, maskRed } from './mask'
 import { findRed } from './red'
+import { getRegion } from './region'
 
 const NAME = '개인정보 가림막'
 const MARKS = ['[내보내기금지]', '.대응표.']
@@ -27,7 +28,7 @@ export function registerGuard(on: On): void {
     const ran = await next(e)
     if (!READS.includes(e.tool) || ran.deny !== undefined || typeof ran.text !== 'string') return ran
     // 결과에 위험한 번호가 있으면 그 결과를 AI 에게 넘기지 않는다.
-    const hits = findRed(ran.text, true)
+    const hits = findRed(ran.text, true, await getRegion($))
     if (!hits.length) return ran
     $.ui.toast(`${NAME}: ${kinds(hits)} ${hits.length}곳이 있어 AI 에게 넘기지 않았습니다`)
     return { deny: `${NAME}: 결과에 ${kinds(hits)}(으)로 보이는 값이 ${hits.length}곳 있어 넘기지 않았습니다. ${HOW}` }
@@ -36,7 +37,7 @@ export function registerGuard(on: On): void {
   // 사람이 친 글에 위험한 번호가 있으면 꼬리표로 바꿔서 보낸다.
   on('prompt.submit', async ($, e, next) => {
     if (e.command || !(await isGuardOn($))) return next(e)
-    const masked = maskRed(e.text)
+    const masked = maskRed(e.text, await getRegion($))
     if (!masked.hits.length) return next(e)
     $.ui.toast(`${NAME}: ${kinds(masked.hits)} ${masked.hits.length}곳을 지우고 보냈습니다`)
     return next({ ...e, text: masked.text })

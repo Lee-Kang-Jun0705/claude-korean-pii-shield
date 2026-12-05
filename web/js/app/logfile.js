@@ -19,11 +19,17 @@
     return lines;
   }
 
+  function regionLine(id) {
+    const r = PG.core.regions[id] || PG.core.regions.kr;
+    return r.name + ' ' + r.law;
+  }
+
   PG.app.logFile = function (st) {
     let lines = [
       '개인정보 가림막 처리 기록',
       '만든 때: ' + now(),
       '쓰는 곳: ' + (PURPOSE[st.purpose] || ''),
+      '따른 법: ' + regionLine(st.region),
       '이 기록에는 지운 값이나 바꾸기 전 글자를 적지 않습니다.',
       '자동 검사는 놓칠 수 있습니다. 내보내기 전에 사람이 한 번 더 확인해야 합니다.',
     ];
