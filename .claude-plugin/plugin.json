@@ -1,6 +1,6 @@
 {
   "name": "pii-shield",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "개인정보 가림막: 파일 속 개인정보를 지움·바꿈·그대로로 정리하고, AI로 새는 것을 막는다",
   "author": {
     "name": "kangjun"

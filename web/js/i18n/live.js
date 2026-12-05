@@ -5,17 +5,17 @@
   const src = new WeakMap(), srcAttr = new WeakMap();
   const skip = (el) => !el || !!el.closest('[translate="no"], script, style, textarea');
 
-  // 처음 보는 한국어면 원문으로 기억하고, 기억한 원문을 지금 말로 바꿔 넣는다.
+  // 처음 보는 한국어면 원문으로 기억하고, 기억한 원문을 지금 말로 바꿔 넣는다. 마지막에 써 넣은 말도 기억해야 영어→일본어처럼 말끼리 바꿀 때 다시 찾는다.
   function fix(get, set, keep, key) {
-    let ko = keep.get(key);
-    const cur = get(), out = ko != null ? I.t(ko) : null;
-    if (cur !== ko && cur !== out) {
+    let rec = keep.get(key);
+    const cur = get();
+    if (!rec || (cur !== rec.ko && cur !== rec.last)) {
       if (!HAN.test(cur)) return;
-      ko = cur;
-      keep.set(key, ko);
+      rec = { ko: cur };
+      keep.set(key, rec);
     }
-    const v = I.t(ko);
-    if (v !== cur) set(v);
+    rec.last = I.t(rec.ko);
+    if (rec.last !== cur) set(rec.last);
   }
 
   function text(n) { if (!skip(n.parentElement)) fix(() => n.data, (v) => { n.data = v; }, src, n); }

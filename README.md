@@ -129,4 +129,5 @@ claude plugin install pii-shield --marketplace Lee-Kang-Jun0705/claude-korean-pi
 node --test tests/*.test.mjs
 node tests/app-browser.mjs     # playwright 가 필요합니다
 node tests/guide-browser.mjs   # 사용설명서 탭과 PDF 받기
+node tests/lang-browser.mjs    # 나라를 여러 번 바꿔도 화면 말이 따라 바뀌는지
 ```
