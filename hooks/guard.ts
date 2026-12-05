@@ -23,7 +23,8 @@ export function registerGuard(on: On): void {
     const input = e as unknown as Record<string, unknown>
     const fields = [input.file_path, input.notebook_path, input.command, input.path, input.pattern, input.code]
     const target = fields.filter(v => typeof v === 'string').join('\n')
-    if (MARKS.some(mark => target.includes(mark))) return { deny: msg(langOf(region), 'noTable') }
+    const seen = target.normalize('NFC').toLowerCase()   // 맥 파일 이름의 풀어 쓴 한글·대소문자를 같게 본다
+    if (MARKS.some(mark => seen.includes(mark.toLowerCase()))) return { deny: msg(langOf(region), 'noTable') }
     const ran = await next(e)
     if (!READS.includes(e.tool) || ran.deny !== undefined || typeof ran.text !== 'string') return ran
     // 결과에 위험한 번호가 있으면 그 결과를 AI 에게 넘기지 않는다.

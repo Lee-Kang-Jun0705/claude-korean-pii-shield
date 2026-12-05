@@ -4,8 +4,8 @@
   const PG = (globalThis.PG = globalThis.PG || {});
   const LANG = { kr: 'ko', us: 'en', eu: 'en', jp: 'ja', cn: 'zh' };
   const dict = { en: {}, ja: {}, zh: {} }, pats = {}, HAN = /[가-힣]/, has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-  // 통째로 없으면 큰 경계(줄·문장·가운뎃점)부터, 그다음 숫자·문장부호 경계로 잘라 조각마다 다시 찾는다
-  const SEP = /(\d[\d,.:/-]*|[·:,;()[\]「」『』…/\n\t]+|\s{2,})/, CUTS = [/(:\s+)/, /(\s+·\s+)/, /(\n+)/, /(?<=[.?!。])(\s+)/, SEP];
+  // 통째로 없으면 큰 경계(줄·문장·가운뎃점)부터, 그다음 숫자·문장부호 경계로 잘라 조각마다 다시 찾는다. LONG 자보다 긴 글은 자리표시 맞추기를 건너뛴다(정규식이 멈추지 않게)
+  const LONG = 160, SEP = /(\d[\d,.:/-]*|[·:,;()[\]「」『』…/\n\t]+|\s{2,})/, CUTS = [/(:\s+)/, /(\s+·\s+)/, /(\n+)/, /(?<=[.?!。])(\s+)/, SEP];
 
   const fill = (s, args) => s.replace(/\{(\d)\}/g, (m, i) => (args[i] != null ? String(args[i]) : m)), esc = (p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   function compile(lang) {   // {0} 이 든 열쇠를 정규식으로 바꿔 둔다. 고정 글자가 긴 것부터 맞춘다.
@@ -28,7 +28,7 @@
     const w = word(d, s);
     if (w != null) return w;
     for (const p of pats[lang] || compile(lang)) {
-      const m = deep < 6 && p.re.exec(s), args = [];
+      const m = deep < 6 && s.length <= LONG && p.re.exec(s), args = [];
       if (!m) continue;
       p.ids.forEach((id, j) => { args[id] = look(lang, m[j + 1], deep + 1); });
       return fill(p.out, args);

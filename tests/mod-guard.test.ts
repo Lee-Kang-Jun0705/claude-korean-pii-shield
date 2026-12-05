@@ -42,6 +42,8 @@ test('대응표 파일은 열지 못하고, 결과에 번호가 있으면 AI 에
   on('tool.call', (_, e) => ({ result: {} as never, text: e.tool === 'Bash' ? `이름 ${RRN}` : '내용' }))
   expect((await $.tool.call({ tool: 'Read', file_path: '/a/고객.대응표.json' })).deny).toMatch(/대응표/)
   expect((await $.tool.call({ tool: 'Bash', command: 'cat "/a/[내보내기금지] 표.json"' })).deny).toMatch(/대응표/)
+  expect((await $.tool.call({ tool: 'Read', file_path: '/a/' + '.\uB300\uC751\uD45C.'.normalize('NFD') + 'json' })).deny).toMatch(/대응표/)
+  expect((await $.tool.call({ tool: 'Read', file_path: '/a/x.TAG' + 'MAP.json' })).deny).toMatch(/대응표/)
   expect((await $.tool.call({ tool: 'Bash', command: 'cat a.txt' })).deny).toMatch(/주민등록번호/)
   expect((await $.tool.call({ tool: 'Read', file_path: '/a/b.txt' })).text).toBe('내용')
 })
