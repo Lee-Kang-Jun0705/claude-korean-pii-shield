@@ -23,8 +23,8 @@
     if (!changed.length) return 0;
     const target = doc.canSaveSame ? 'same' : PG.formats.targets(doc)[0].id;
     const out = await PG.formats.save(doc, changed, target, {});
-    const name = PG.util.stem(file.name).replace(/\.가림$/, '') + '.되살림.' + out.ext;
-    PG.ui.download('[내보내기금지] ' + name, out.bytes, out.mime);
+    const T = PG.i18n.t, name = PG.util.stem(file.name).replace(/\.(?:가림|masked|マスク済|已遮盖)$/, '') + '.' + T('되살림') + '.' + out.ext;
+    PG.ui.download('[' + T('내보내기금지') + '] ' + name, out.bytes, out.mime);
     return changed.length;
   };
 }

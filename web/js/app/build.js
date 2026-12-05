@@ -24,7 +24,7 @@
   PG.app.make = async function (it, target) {
     if (it.out[target]) return it.out[target];
     const out = await PG.formats.save(it.doc, it.applied.changed, target, {});
-    out.name = PG.util.stem(it.name) + '.가림.' + out.ext;
+    out.name = PG.util.stem(it.name) + '.' + PG.i18n.t('가림') + '.' + out.ext;
     out.left = await PG.app.verify(it, out);
     it.out[target] = out;
     return out;
@@ -32,7 +32,7 @@
 
   // 결과 파일 이름들
   PG.app.names = function (st) {
-    const first = PG.util.stem(st.items[0].name) + (st.items.length > 1 ? ' 외 ' + (st.items.length - 1) + '개' : '');
-    return { log: first + '.처리기록.txt', table: '[내보내기금지] ' + first + '.대응표.json' };
+    const T = PG.i18n.t, first = PG.util.stem(st.items[0].name) + (st.items.length > 1 ? T(' 외 {0}개', st.items.length - 1) : '');
+    return { log: first + '.' + T('처리기록') + '.txt', table: '[' + T('내보내기금지') + '] ' + first + '.' + T('대응표') + '.json' };
   };
 }

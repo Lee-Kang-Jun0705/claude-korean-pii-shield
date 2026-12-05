@@ -34,10 +34,11 @@ test('/pii-shield 나라 로 바꾸면 사람이 친 글에서도 그 나라 번
   expect((await $.command.run({ ...RUN, args: '나라' })).text).toMatch(/지금 나라: 한국/)
   await $.prompt.submit({ text: `SSN ${SSN}`, ...SAY })
   expect(seen.at(-1)).toBe(`SSN ${SSN}`)
-  expect((await $.command.run({ ...RUN, args: '나라 미국' })).text).toMatch(/미국 캘리포니아/)
+  // 바꾼 뒤에는 그 나라 말로 알린다(미국 → 영어)
+  expect((await $.command.run({ ...RUN, args: '나라 미국' })).text).toMatch(/now United States, California/)
   await $.prompt.submit({ text: `SSN ${SSN}`, ...SAY })
-  expect(seen.at(-1)).toBe('SSN [삭제:미국 사회보장번호]')
-  expect((await $.command.run({ ...RUN, args: '나라 화성' })).text).toMatch(/모르는 나라/)
+  expect(seen.at(-1)).toBe('SSN [deleted:US Social Security number]')
+  expect((await $.command.run({ ...RUN, args: '나라 화성' })).text).toMatch(/unknown country: 화성/)
 })
 
 test('cmux 탭 주소 끝에 고른 나라가 붙는다', async ($, on) => {

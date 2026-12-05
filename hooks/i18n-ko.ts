@@ -1,0 +1,28 @@
+// 한국어 안내 글 표. {이름} 자리는 msg() 가 채운다(자리 이름이 표에 있으면 그 글을, 없으면 넘긴 값을).
+export const ko = {
+  name: '개인정보 가림막', del: '삭제', sep: ', ',
+  noTable: '{name}: 대응표 파일은 AI 가 열 수 없습니다. 이름을 되살리려면 /pii-shield 검사 화면의 이름 되살리기를 쓰세요.',
+  how: '사용자에게 /pii-shield 검사 화면에서 가린 사본을 만들어 그 파일을 쓰라고 안내하세요.',
+  broke: '{name}: 지킴이 검사가 오류로 멈춰 안전을 위해 막았습니다. 급하면 /pii-shield 끄기 로 잠시 끌 수 있습니다.',
+  toastBlock: '{name}: {kinds} {n}곳이 있어 AI 에게 넘기지 않았습니다',
+  denyBlock: '{name}: 결과에 {kinds}(으)로 보이는 값이 {n}곳 있어 넘기지 않았습니다. {how}',
+  toastMask: '{name}: {kinds} {n}곳을 지우고 보냈습니다',
+  regionHow: '/pii-shield 나라 한국|미국|유럽|일본|중국',
+  regionNow: '{name}: 지금 나라: {region}. 바꾸려면 {regionHow}',
+  regionBad: '{name}: 모르는 나라입니다: {arg}. {regionHow}',
+  regionSet: '{name}: 따를 나라를 {region}(으)로 바꿨습니다. 새로 여는 검사 화면도 이 나라로 열립니다.',
+  about: '{name}: 파일 검사 화면 열기. 끄기·켜기를 붙이면 지킴이를 멈추거나 켜고, 나라 일본처럼 붙이면 따를 나라의 법을 바꾼다',
+  guardOff: '{name}: 지킴이를 껐습니다. 다시 켜려면 /pii-shield 켜기',
+  guardOn: '{name}: 지킴이를 켰습니다.',
+  opened: '{name}: 검사 화면을 열었습니다.',
+  openFail: '{name}: 화면을 열지 못했습니다. 이 파일을 브라우저로 직접 열어 주세요: {path}',
+  panelIntro: '파일 속 개인정보를 지움, 바꿈, 그대로로 나눠 가린 사본을 만듭니다.',
+  panelLocal: '검사는 이 컴퓨터의 브라우저 안에서만 하고 AI 로 보내지 않습니다.',
+  panelOpen: '검사 화면 열기',
+  stateOn: '켜짐', stateOff: '꺼짐 (/pii-shield 켜기)',
+  panelGuard: '지킴이 {state}: 대응표는 AI 가 열지 못하고, 주민등록번호와 카드번호는 AI 로 넘어가지 않습니다.',
+  panelRegion: '따를 나라: {region} (바꾸려면 /pii-shield 나라 일본)',
+  regions: { kr: '한국(개인정보 보호법)', us: '미국 캘리포니아(CCPA)', eu: '유럽연합(GDPR)', jp: '일본(개인정보보호법·마이넘버법)', cn: '중국(개인정보보호법)' },
+  // 번호 종류 이름: red.ts·red-intl.ts 가 돌려주는 종류(한국어)를 이 말의 이름으로 바꾼다
+  kinds: { 주민등록번호: '주민등록번호', 외국인등록번호: '외국인등록번호', 카드번호: '카드번호', '중국 신분증번호': '중국 신분증번호', '미국 사회보장번호': '미국 사회보장번호', '일본 개인번호': '일본 개인번호' } as Record<string, string>,
+}

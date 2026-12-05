@@ -35,5 +35,8 @@
   // 글자 앞뒤를 조금 잘라 보여 줄 때 쓴다.
   function clip(s, n) { return s.length > n ? s.slice(0, n) + '…' : s; }
 
-  PG.ui = { h: h, btn: btn, download: download, clip: clip };
+  // 넣은 문서의 글·이름처럼 번역하면 안 되는 글자
+  function raw(s, cls) { return h('span', { translate: 'no', class: cls, text: s }); }
+
+  PG.ui = { h: h, btn: btn, download: download, clip: clip, raw: raw };
 }

@@ -7,7 +7,7 @@
 
   // 찾은 글자의 앞뒤를 조금 붙여 보여 준다.
   function context(seg, f) {
-    return h('p', { class: 'ctx' }, [
+    return h('p', { class: 'ctx', translate: 'no' }, [
       PG.ui.clip(seg.text.slice(Math.max(0, f.start - 25), f.start), 30),
       h('mark', { class: f.level, text: f.text }),
       PG.ui.clip(seg.text.slice(f.end, f.end + 25), 30),
@@ -23,7 +23,7 @@
       return PG.ui.btn(label, 'small ' + a.cls, () => answer(x.f, a.id));
     });
     return h('div', { class: 'card' }, [
-      h('p', { class: 'q' }, [h('span', { class: 'kind', text: x.f.kindLabel }), PG.ui.clip(x.f.text, 40)]),
+      h('p', { class: 'q' }, [h('span', { class: 'kind', text: x.f.kindLabel }), PG.ui.raw(PG.ui.clip(x.f.text, 40))]),
       context(seg, x.f),
       h('p', { class: 'why', text: seg.where + ': ' + x.f.why }),
       h('div', { class: 'row' }, buttons),

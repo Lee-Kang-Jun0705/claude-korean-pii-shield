@@ -11,7 +11,7 @@
   function span(f) {
     const title = f.kindLabel + ', 지금은 ' + NAME[f.action] + ', 누르면 바뀝니다';
     const cycle = () => { f.action = NEXT[f.action]; f.sure = true; PG.app.show(); };
-    return h('button', { type: 'button', class: 'hit ' + CLS[f.action], title: title, onclick: cycle }, [f.text, h('sup', { text: NAME[f.action] })]);
+    return h('button', { type: 'button', class: 'hit ' + CLS[f.action], title: title, onclick: cycle }, [PG.ui.raw(f.text), h('sup', { text: NAME[f.action] })]);
   }
 
   // 조각 하나를 칠해서 한 줄로
@@ -19,10 +19,10 @@
     const kids = [];
     let at = 0;
     found.sort((a, b) => a.start - b.start).forEach((f) => {
-      kids.push(seg.text.slice(at, f.start), span(f));
+      kids.push(PG.ui.raw(seg.text.slice(at, f.start)), span(f));
       at = f.end;
     });
-    kids.push(seg.text.slice(at));
+    kids.push(PG.ui.raw(seg.text.slice(at)));
     return h('div', { class: 'line' }, [h('span', { class: 'where', text: seg.where }), h('p', {}, kids)]);
   }
 
@@ -31,7 +31,7 @@
     it.scan.findings.forEach((f) => { (bySeg[f.segId] = bySeg[f.segId] || []).push(f); });
     const segs = it.doc.segments.filter((s) => bySeg[s.id]);
     const rest = segs.length > SHOW ? h('p', { class: 'note', text: '찾은 곳이 많아 앞의 ' + SHOW + '줄만 보여 줍니다. 나머지도 같은 기준으로 처리됩니다.' }) : null;
-    return h('div', {}, [h('h4', { text: it.name })].concat(segs.slice(0, SHOW).map((s) => line(s, bySeg[s.id])), [rest]));
+    return h('div', {}, [h('h4', { text: it.name, translate: 'no' })].concat(segs.slice(0, SHOW).map((s) => line(s, bySeg[s.id])), [rest]));
   }
 
   PG.parts.detail = function (st) {

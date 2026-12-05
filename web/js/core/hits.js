@@ -15,7 +15,7 @@
         if (!x) continue;
         if (x.start != null) { s = x.start; e = x.end; }
         while (e > s && /[\s,]/.test(t[e - 1])) e--;
-        if (e > s && (!r.edge || U.edge(t, s, e, r.edge))) out.push({ start: s, end: e, kind: x.kind || r.kind, sure: x.sure });
+        if (e > s && (!r.edge || U.edge(t, s, e, r.edge))) out.push({ start: s, end: e, kind: x.kind || r.kind, sure: x.sure, hint: x.hint });
       }
     });
     return out.concat(C.cellHits(seg, ctx));

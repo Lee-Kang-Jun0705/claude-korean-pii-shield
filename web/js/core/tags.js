@@ -3,6 +3,7 @@
 {
   const PG = globalThis.PG, C = PG.core;
   const KEY = (kind, original) => kind + '\u0000' + original;
+  const T = (s) => (PG.i18n ? PG.i18n.t(s) : s);   // 꼬리표 낱말도 화면 말을 따른다
 
   // 대응표를 받아 꼬리표를 나눠 주는 도구. tagFor(finding, action, person) → '[고객A]', table() → 이어 쓸 표
   C.makeTagger = function (table) {
@@ -17,7 +18,7 @@
     function personBase(p) {   // 그 사람의 꼬리표 이름(고객A). 표에 이미 있으면 그대로, 없으면 역할 + 다음 글자
       if (bases[p.id]) return bases[p.id];
       let b = owner[p.name];
-      for (let i = 0; !b; i++) { const c = (p.role || '사람') + PG.util.colName(i); if (!base[c]) b = c; }
+      for (let i = 0; !b; i++) { const c = T(p.role || '사람') + PG.util.colName(i); if (!base[c]) b = c; }
       base[b] = true;
       owner[p.name] = b;
       return (bases[p.id] = b);
@@ -29,10 +30,10 @@
       }
     }
     function tagFor(f, action, p) {
-      if (action === 'delete') return '[삭제:' + f.kindLabel + ']';
+      if (action === 'delete') return '[' + T('삭제') + ':' + T(f.kindLabel) + ']';
       const old = byKey[KEY(f.kind, f.text)];
       if (old) return old.tag;
-      const short = C.kinds[f.kind].short, pb = p ? personBase(p) : null;
+      const short = T(C.kinds[f.kind].short), pb = p ? personBase(p) : null;
       const tag = f.kind === 'name' && pb ? '[' + pb + ']' : pb ? free('[' + pb + '·' + short, 0) : free('[' + short, 1);
       const e = { tag: tag, kind: f.kind, original: f.text, person: pb };
       entries.push(e);

@@ -4,7 +4,7 @@
 {
   const PG = globalThis.PG;
   const h = PG.ui.h;
-  let guide = null;
+  const guides = {};   // 말마다 한 번만 읽는다
 
   const list = (a) => (a ? h('ol', { class: 'g-steps' }, a.map((s) => h('li', { text: s }))) : null);
   const box = (cls, s) => (s ? h('p', { class: cls, text: s }) : null);
@@ -32,13 +32,14 @@
   }
 
   PG.views.guide = function (view) {
-    if (!guide) guide = JSON.parse((PG.guideRaw || []).join('') || '{"pages":[]}');
+    const lang = PG.i18n.lang, raw = (PG.guideRaws || {})[lang] || PG.guideRaw || [];   // 화면 말의 설명서, 없으면 한국어
+    const guide = guides[lang] || (guides[lang] = JSON.parse(raw.join('') || '{"pages":[]}'));
     const cover = guide.pages[0];
     view.appendChild(h('h2', { text: '사용설명서' }));
     if (!cover) { view.appendChild(h('p', { class: 'errors', text: '설명서를 불러오지 못했습니다. 폴더를 통째로 다시 받아 주세요.' })); return; }
     view.appendChild(h('p', { class: 'sub', text: cover.sub + '. 아래로 내리면서 차례대로 따라 하면 됩니다.' }));
     // 크로미움은 바로 내려받고, 사파리 계열은 PDF 를 새 창에 연다. 어느 쪽이든 검사 화면은 그대로 남는다.
-    const pdf = { class: 'btn primary big', href: 'guide/개인정보가림막-사용설명서.pdf', download: '개인정보가림막-사용설명서.pdf' };
+    const file = guide.pdf || 'guide/개인정보가림막-사용설명서.pdf', pdf = { class: 'btn primary big', href: file, download: file.split('/').pop() };
     Object.assign(pdf, { target: '_blank', rel: 'noopener' });
     view.appendChild(h('a', Object.assign(pdf, { text: '사용설명서 PDF 받기' })));
     view.appendChild(h('p', { class: 'note', text: 'PDF 가 새 창에 열리면 그 창에서 저장하거나 인쇄하세요. 화면 속 이름과 번호는 모두 지어낸 연습용입니다.' }));

@@ -19,7 +19,7 @@
     };
     const c = it.applied.counts;
     return h('div', { class: 'card' }, [
-      h('p', { class: 'q', text: it.name }),
+      h('p', { class: 'q', text: it.name, translate: 'no' }),
       h('p', { class: 'why', text: '지움 ' + c.delete + ', 바꿈 ' + c.mask + ', 그대로 ' + c.keep }),
       h('div', { class: 'row' }, [sel, PG.ui.btn('가린 문서 받기', 'primary', get)]), msg,
     ]);

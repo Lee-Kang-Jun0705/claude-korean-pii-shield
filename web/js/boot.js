@@ -1,7 +1,7 @@
 // 화면에 필요한 묶음을 차례로 불러온다. 묶음마다 _files.js 가 불러올 파일을 적어 둔다.
 'use strict';
 {
-  const AREAS = ['base', 'core', 'ooxml', 'hwp', 'pdf', 'app'];
+  const AREAS = ['i18n', 'base', 'core', 'ooxml', 'hwp', 'pdf', 'app'];
   const failed = [];
 
   // 주소 목록을 적힌 순서대로 실행하고, 다 끝나면 done 을 부른다.

@@ -9,7 +9,7 @@
     const roles = ROLES.indexOf(p.role) < 0 ? [p.role].concat(ROLES) : ROLES;
     const sel = h('select', { class: 'input', 'aria-label': p.name + '의 꼬리표 낱말' }, roles.map((r) => h('option', { value: r, text: r, selected: r === p.role })));
     sel.addEventListener('change', () => { p.role = sel.value; });
-    return h('li', {}, [h('span', { class: 'who', text: p.name }), sel]);
+    return h('li', {}, [h('span', { class: 'who', text: p.name, translate: 'no' }), sel]);
   }
 
   PG.parts.people = function () {
